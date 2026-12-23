@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifs — Clipia</title>
+<meta name="description" content="Les formules Clipia : Découverte, Créateur, Pro, Studio, packs de crédits, clips à l'unité et la formule Universelle.">
+<style>
+  :root{--cyan:#22d3ee;--violet:#a855f7;--bg:#050508;--card:#0d0d16;--txt:#f4f4f8;--muted:#a7a7b8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6}
+  a{color:var(--cyan);text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:rgba(5,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid #1e1e2e}
+  nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav .links a{margin-left:22px;color:var(--txt);font-weight:600}
+  nav .links a:hover{color:var(--cyan)}
+  section{max-width:1100px;margin:auto;padding:44px 20px 10px}
+  h1{font-size:2.3rem;margin-bottom:10px}
+  h2{font-size:1.7rem;margin:26px 0 8px}
+  h2 span{color:var(--cyan)}
+  .sub{color:var(--muted);margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid #1e1e2e;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+  .card.hot{border-color:var(--violet);box-shadow:0 0 34px rgba(168,85,247,.28)}
+  .tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.05em;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .card h3{font-size:1.25rem;margin-bottom:4px}
+  .price{font-size:2rem;font-weight:800;margin:6px 0}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .card p{color:var(--muted);font-size:.97rem;flex:1}
+  .btn{display:inline-block;text-align:center;padding:13px 22px;border-radius:999px;font-weight:700;margin-top:18px;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff}
+  .btn-ghost{background:none;border:1px solid var(--cyan);color:var(--cyan)}
+  .note{color:var(--muted);font-size:.92rem;margin-top:14px}
+  footer{border-top:1px solid #1e1e2e;margin-top:44px}
+  footer .in{max-width:1100px;margin:auto;padding:26px 20px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">CLIPIA</div>
+    <div class="links">
+      <a href="index.html">Accueil</a>
+      <a href="parrainage.html">Parrainage</a>
+      <a href="https://wa.me/33751880650">WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<section>
+  <h1>Des formules simples, <span style="color:var(--cyan)">sans surprise</span></h1>
+  <p class="sub">Chaque formule te donne des crédits chaque mois pour discuter avec Clipia et créer images, musique et vidéos. Téléchargements et droits commerciaux illimités. Sans engagement, annulable à tout moment.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Découverte</h3>
+      <div class="price">9,90 €<small> /mois</small></div>
+      <p>200 crédits par mois pour découvrir Clipia : assistant, images et musique.</p>
+      <a class="btn" href="https://buy.stripe.com/3cI6oH80h8grabm1Ls4F20m">S'abonner — 9,90 €/mois</a>
+      <a class="btn btn-ghost" href="https://buy.stripe.com/8x2bJ12FX40b5V6bm24F20v">Ou 99 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card hot">
+      <div class="tag">LA PLUS CHOISIE</div>
+      <h3>Créateur</h3>
+      <div class="price">19,90 €<small> /mois</small></div>
+      <p>500 crédits par mois pour créer au quotidien : assistant, images, musique et vidéo.</p>
+      <a class="btn" href="https://buy.stripe.com/4gM5kD1BTaoz83e0Ho4F20n">S'abonner — 19,90 €/mois</a>
+      <a class="btn btn-ghost" href="https://buy.stripe.com/3cI28r3K1aozdny0Ho4F20w">Ou 199 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <div class="price">29,90 €<small> /mois</small></div>
+      <p>850 crédits par mois pour les créateurs exigeants : plus de vidéo, générations prioritaires.</p>
+      <a class="btn" href="https://buy.stripe.com/5kQ28r3K168j2IU4XE4F20o">S'abonner — 29,90 €/mois</a>
+      <a class="btn btn-ghost" href="https://buy.stripe.com/aFa9AT0xP2W7gzK89Q4F20x">Ou 299 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card">
+      <h3>Studio</h3>
+      <div class="price">49,90 €<small> /mois</small></div>
+      <p>1 500 crédits par mois, le maximum de vidéo et la priorité absolue. Pour les studios et les pros.</p>
+      <a class="btn" href="https://buy.stripe.com/5kQ28r4O540berCdua4F20p">S'abonner — 49,90 €/mois</a>
+      <a class="btn btn-ghost" href="https://buy.stripe.com/aFacN5eoF9kv97ibm24F20y">Ou 499 €/an (2 mois offerts)</a>
+    </div>
+  </div>
+
+  <h2>La formule <span>Universelle</span></h2>
+  <p class="sub">Tout Clipia, toutes les applications et tous les sites, en une seule formule.</p>
+  <div class="grid">
+    <div class="card hot">
+      <div class="tag">TOUT INCLUS</div>
+      <h3>Clipia Universelle</h3>
+      <div class="price">400 €<small> /an</small></div>
+      <p>L'accès complet à Clipia pendant un an : 10 applications et 10 sites inclus, crédits mensuels et priorité maximale.</p>
+      <a class="btn" href="https://buy.stripe.com/6oUbJ1405gMXbfq3TA4F20C">S'abonner — 400 €/an</a>
+      <a class="btn btn-ghost" href="https://buy.stripe.com/14A3cv6Wd9kvabm9dU4F20D">Ou 100 € par trimestre</a>
+    </div>
+  </div>
+
+  <h2>Packs de <span>crédits</span></h2>
+  <p class="sub">Un projet qui déborde ? Recharge tes crédits, valables 12 mois. Réservé aux abonnés.</p>
+  <div class="grid">
+    <div class="card"><h3>Pack 150 crédits</h3><div class="price">5 €</div><p>150 crédits supplémentaires, valables 12 mois.</p><a class="btn" href="https://buy.stripe.com/14AcN5gwN9kvgzKfCi4F20q">Acheter — 5 €</a></div>
+    <div class="card"><h3>Pack 400 crédits</h3><div class="price">12 €</div><p>400 crédits supplémentaires, valables 12 mois.</p><a class="btn" href="https://buy.stripe.com/4gMfZh80h9kvabmdua4F20r">Acheter — 12 €</a></div>
+    <div class="card"><h3>Pack 1 100 crédits</h3><div class="price">29 €</div><p>1 100 crédits supplémentaires, valables 12 mois.</p><a class="btn" href="https://buy.stripe.com/eVq6oH0xP1S31EQ1Ls4F20s">Acheter — 29 €</a></div>
+  </div>
+  <p class="note">Un projet presque fini et plus de crédits ? La recharge « Finir mon projet » démarre à 3 € — demande-la nous sur WhatsApp.</p>
+
+  <h2>À <span>l'unité</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Vidéo 30 secondes</h3><div class="price">4,90 €</div><p>Une vidéo courte générée par Clipia, prête à publier.</p><a class="btn" href="https://buy.stripe.com/5kQ6oH2FXeEPcjubm24F20Z">Commander — 4,90 €</a></div>
+    <div class="card"><h3>Vidéo 30 s — Qualité Cinéma</h3><div class="price">9,90 €</div><p>La même vidéo, en qualité cinématographique.</p><a class="btn" href="https://buy.stripe.com/4gMdR9gwNbsD1EQ3TA4F20A">Commander — 9,90 €</a></div>
+    <div class="card"><h3>Chanson complète</h3><div class="price">4,90 €</div><p>Une chanson complète créée par Clipia, paroles et musique.</p><a class="btn" href="https://buy.stripe.com/9B6dR98h8grcju61I4F20B">Commander — 4,90 €</a></div>
+  </div>
+
+  <h2>Clips <span>musicaux</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Clip standard</h3><div class="price">49,90 €</div><p>Un clip musical complet (jusqu'à 4 minutes) monté par Clipia sur ton MP3 : visuel professionnel, personnage, mastering. Livraison par lien de téléchargement.</p><a class="btn" href="https://buy.stripe.com/cNi00j5S9bsDcju89Q4F20t">Commander — 49,90 €</a></div>
+    <div class="card"><h3>Clip haut de gamme</h3><div class="price">1 000 €</div><p>Le clip haut de gamme Clipia : qualité cinématographique intégrale, direction artistique dédiée et retouches incluses. Livraison par lien de téléchargement.</p><a class="btn" href="https://buy.stripe.com/8x2dR9fsJ1S3erC9dU4F20u">Commander — 1 000 €</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div>© Clipia Studio — 07 51 88 06 50</div>
+    <div>TVA non applicable, art. 293 B du CGI</div>
+    <div><a href="index.html">Accueil</a> · <a href="parrainage.html">Parrainage</a> · <a href="https://wa.me/33751880650">Nous contacter</a></div>
+  </div>
+</footer>
+</body>
+</html>

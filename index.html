@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipia — Ton intelligence artificielle personnelle</title>
+<meta name="description" content="Clipia, ton assistante IA personnelle : elle discute, crée des images, de la musique et des vidéos, et travaille avec toi jour et nuit.">
+<style>
+  :root{--cyan:#22d3ee;--violet:#a855f7;--bg:#050508;--card:#0d0d16;--txt:#f4f4f8;--muted:#a7a7b8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6}
+  a{color:var(--cyan);text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:rgba(5,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid #1e1e2e}
+  nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav .links a{margin-left:22px;color:var(--txt);font-weight:600}
+  nav .links a:hover{color:var(--cyan)}
+  .hero{max-width:1100px;margin:auto;padding:56px 20px 30px;display:flex;flex-wrap:wrap;align-items:center;gap:36px}
+  .hero-txt{flex:1 1 420px}
+  .hero h1{font-size:2.7rem;line-height:1.15;margin-bottom:16px}
+  .hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;margin-bottom:28px}
+  .hero img{flex:0 1 340px;max-width:340px;width:100%;border-radius:22px;box-shadow:0 0 60px rgba(168,85,247,.35),0 0 24px rgba(34,211,238,.25)}
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;margin:0 10px 12px 0}
+  .btn-main{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff}
+  .btn-ghost{border:1px solid var(--cyan);color:var(--cyan)}
+  section{max-width:1100px;margin:auto;padding:44px 20px}
+  h2{font-size:1.9rem;margin-bottom:14px}
+  h2 span{color:var(--cyan)}
+  .sub{color:var(--muted);margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid #1e1e2e;border-radius:16px;padding:24px}
+  .card h3{margin-bottom:8px;color:var(--cyan)}
+  .card p{color:var(--muted);font-size:.98rem}
+  .banner{background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14));border:1px solid #2a2a3f;border-radius:18px;padding:30px;text-align:center}
+  .banner h2{margin-bottom:8px}
+  footer{border-top:1px solid #1e1e2e;margin-top:30px}
+  footer .in{max-width:1100px;margin:auto;padding:26px 20px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">CLIPIA</div>
+    <div class="links">
+      <a href="tarifs.html">Tarifs</a>
+      <a href="parrainage.html">Parrainage</a>
+      <a href="https://wa.me/33751880650">WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-txt">
+    <h1>Ton intelligence artificielle <span>personnelle</span>, qui travaille avec toi jour et nuit.</h1>
+    <p>Clipia discute avec toi, crée tes images, ta musique et tes vidéos, et t'aide à faire avancer tes projets — sur ton téléphone, ton ordinateur et WhatsApp.</p>
+    <a class="btn btn-main" href="tarifs.html">Commencer</a>
+    <a class="btn btn-ghost" href="tarifs.html">Voir les tarifs</a>
+  </div>
+  <img src="clipia.png" alt="Clipia, ton assistante IA">
+</div>
+
+<section>
+  <h2>Un modèle <span>rien qu'à toi</span></h2>
+  <p class="sub">Clipia repose sur FCLM X10, notre propre modèle de langage, affiné par nos soins et hébergé sur nos serveurs. Texte, images et musique sont produits chez nous.</p>
+  <div class="grid">
+    <div class="card"><h3>Elle te parle</h3><p>Une vraie conversation, à l'écrit comme à la voix. Elle écoute, comprend et répond — la boule d'énergie s'allume quand elle t'écoute, et disparaît quand elle te parle.</p></div>
+    <div class="card"><h3>Elle crée</h3><p>Images, chansons complètes, vidéos courtes ou clips musicaux : tu décris, elle produit, tu valides.</p></div>
+    <div class="card"><h3>Elle travaille</h3><p>Une équipe d'agents spécialisés — création, montage, musique, code, recherche — coordonnée par Clipia pour faire avancer tes projets.</p></div>
+    <div class="card"><h3>Partout avec toi</h3><p>Application, WhatsApp, Telegram et téléphone : tu la retrouves là où tu es, jour et nuit.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="banner">
+    <h2>Invite tes amis, gagne des crédits</h2>
+    <p class="sub">100 crédits offerts à ton filleul dès son inscription, et 100 crédits pour toi quand il passe en formule payante.</p>
+    <a class="btn btn-main" href="parrainage.html">Découvrir le parrainage</a>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div>© Clipia Studio — 07 51 88 06 50</div>
+    <div>TVA non applicable, art. 293 B du CGI</div>
+    <div><a href="tarifs.html">Tarifs</a> · <a href="parrainage.html">Parrainage</a> · <a href="https://wa.me/33751880650">Nous contacter</a></div>
+  </div>
+</footer>
+</body>
+</html>
