@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clipia — Ton intelligence artificielle personnelle</title>
-<meta name="description" content="Clipia, ton assistante IA personnelle : elle discute, crée des images, de la musique et des vidéos, et travaille avec toi jour et nuit.">
+<link rel="icon" type="image/png" href="clipia.png">
+<meta name="description" content="Clipia, ton assistante IA personnelle : elle discute, crée des images, de la musique et des vidéos, et travaille avec toi jour et nuit. Tarifs, parrainage et contact WhatsApp sur une seule page.">
 <style>
-  :root{--cyan:#22d3ee;--violet:#a855f7;--bg:#050508;--card:#0d0d16;--txt:#f4f4f8;--muted:#a7a7b8}
+  :root{--cyan:#22d3ee;--violet:#a855f7;--bg:#050508;--card:#0d0d16;--txt:#f4f4f8;--muted:#a7a7b8;--wa:#25d366}
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6}
   a{color:var(--cyan);text-decoration:none}
   header{position:sticky;top:0;z-index:10;background:rgba(5,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid #1e1e2e}
-  nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;flex-wrap:wrap;gap:8px}
   .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  nav .links a{margin-left:22px;color:var(--txt);font-weight:600}
+  nav .links a{margin-left:18px;color:var(--txt);font-weight:600}
   nav .links a:hover{color:var(--cyan)}
+  nav .links a.wa{color:var(--wa)}
   .hero{max-width:1100px;margin:auto;padding:56px 20px 30px;display:flex;flex-wrap:wrap;align-items:center;gap:36px}
   .hero-txt{flex:1 1 420px}
   .hero h1{font-size:2.7rem;line-height:1.15;margin-bottom:16px}
@@ -24,28 +27,42 @@
   .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;margin:0 10px 12px 0}
   .btn-main{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff}
   .btn-ghost{border:1px solid var(--cyan);color:var(--cyan)}
-  section{max-width:1100px;margin:auto;padding:44px 20px}
+  .btn-wa{background:var(--wa);color:#06281a}
+  section{max-width:1100px;margin:auto;padding:44px 20px;scroll-margin-top:80px}
   h2{font-size:1.9rem;margin-bottom:14px}
   h2 span{color:var(--cyan)}
   .sub{color:var(--muted);margin-bottom:26px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid #1e1e2e;border-radius:16px;padding:24px}
+  .card{background:var(--card);border:1px solid #1e1e2e;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+  .card.hot{border-color:var(--violet);box-shadow:0 0 34px rgba(168,85,247,.28)}
   .card h3{margin-bottom:8px;color:var(--cyan)}
-  .card p{color:var(--muted);font-size:.98rem}
+  .card p{color:var(--muted);font-size:.98rem;flex:1}
+  .card .n{font-size:1.6rem;font-weight:800;color:var(--violet);margin-bottom:6px}
+  .tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.05em;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .price{font-size:2rem;font-weight:800;margin:6px 0;color:var(--txt)}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .card .btn{margin-top:18px;text-align:center}
+  .btn-buy{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff}
+  .btn-alt{background:none;border:1px solid var(--cyan);color:var(--cyan)}
+  .note{color:var(--muted);font-size:.92rem;margin-top:14px}
   .banner{background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14));border:1px solid #2a2a3f;border-radius:18px;padding:30px;text-align:center}
-  .banner h2{margin-bottom:8px}
+  .banner-wa{background:linear-gradient(90deg,rgba(37,211,102,.16),rgba(34,211,238,.10));border:1px solid #1f4d33;border-radius:18px;padding:30px;text-align:center}
+  .banner h2,.banner-wa h2{margin-bottom:8px}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--wa);color:#06281a;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 8px 30px rgba(37,211,102,.45);font-size:1rem}
+  .wa-float:hover{color:#06281a}
   footer{border-top:1px solid #1e1e2e;margin-top:30px}
   footer .in{max-width:1100px;margin:auto;padding:26px 20px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
 </style>
 </head>
-<body>
+<body id="haut">
 <header>
   <nav>
     <div class="logo">CLIPIA</div>
     <div class="links">
-      <a href="tarifs.html">Tarifs</a>
-      <a href="parrainage.html">Parrainage</a>
-      <a href="https://wa.me/33751880650">WhatsApp</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#parrainage">Parrainage</a>
+      <a href="#acces">Démarrer</a>
+      <a class="wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20des%20infos%20sur%20les%20formules.">WhatsApp</a>
     </div>
   </nav>
 </header>
@@ -54,15 +71,16 @@
   <div class="hero-txt">
     <h1>Ton intelligence artificielle <span>personnelle</span>, qui travaille avec toi jour et nuit.</h1>
     <p>Clipia discute avec toi, crée tes images, ta musique et tes vidéos, et t'aide à faire avancer tes projets — sur ton téléphone, ton ordinateur et WhatsApp.</p>
-    <a class="btn btn-main" href="tarifs.html">Commencer</a>
-    <a class="btn btn-ghost" href="tarifs.html">Voir les tarifs</a>
+    <a class="btn btn-main" href="#tarifs">Voir les formules</a>
+    <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20des%20infos%20sur%20les%20formules.">Discuter sur WhatsApp</a>
+    <a class="btn btn-ghost" href="#acces">Comment ça marche</a>
   </div>
   <img src="clipia.png" alt="Clipia, ton assistante IA">
 </div>
 
-<section>
+<section id="fonctions">
   <h2>Un modèle <span>rien qu'à toi</span></h2>
-  <p class="sub">Clipia repose sur FCLM X10, notre propre modèle de langage, affiné par nos soins et hébergé sur nos serveurs. Texte, images et musique sont produits chez nous.</p>
+  <p class="sub">Clipia repose sur FCLM X10, le modèle de langage que Clipia Studio développe et affine en continu pour cet usage précis. Il évolue chaque semaine — et c'est lui qui donne à Clipia sa façon de te comprendre et de te répondre.</p>
   <div class="grid">
     <div class="card"><h3>Elle te parle</h3><p>Une vraie conversation, à l'écrit comme à la voix. Elle écoute, comprend et répond — la boule d'énergie s'allume quand elle t'écoute, et disparaît quand elle te parle.</p></div>
     <div class="card"><h3>Elle crée</h3><p>Images, chansons complètes, vidéos courtes ou clips musicaux : tu décris, elle produit, tu valides.</p></div>
@@ -71,19 +89,128 @@
   </div>
 </section>
 
-<section>
-  <div class="banner">
-    <h2>Invite tes amis, gagne des crédits</h2>
-    <p class="sub">100 crédits offerts à ton filleul dès son inscription, et 100 crédits pour toi quand il passe en formule payante.</p>
-    <a class="btn btn-main" href="parrainage.html">Découvrir le parrainage</a>
+<section id="acces">
+  <h2>Démarrer en <span>3 étapes</span></h2>
+  <p class="sub">Pas de formulaire compliqué : tout se fait ici et sur WhatsApp.</p>
+  <div class="grid">
+    <div class="card"><div class="n">1</div><h3>Choisis ta formule</h3><p>Dans les tarifs ci-dessous, choisis l'abonnement ou la prestation qui te convient et paie en ligne, en toute sécurité via Stripe.</p></div>
+    <div class="card"><div class="n">2</div><h3>Écris-nous sur WhatsApp</h3><p>Juste après ton paiement, envoie-nous un message WhatsApp en précisant l'adresse e-mail utilisée pour le paiement.</p></div>
+    <div class="card"><div class="n">3</div><h3>Ton accès est activé</h3><p>On active ton accès à Clipia et on t'accompagne pour ta première création. Une question à tout moment ? WhatsApp, on te répond vite.</p></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20viens%20de%20payer%2C%20voici%20mon%20e-mail%20de%20paiement%20%3A">Activer mon accès sur WhatsApp</a></p>
+</section>
+
+<section id="tarifs">
+  <h2>Des formules simples, <span>sans surprise</span></h2>
+  <p class="sub">Chaque formule te donne des crédits chaque mois pour discuter avec Clipia et créer images, musique et vidéos. Téléchargements et droits commerciaux illimités. Sans engagement, annulable à tout moment.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Découverte</h3>
+      <div class="price">9,90 €<small> /mois</small></div>
+      <p>200 crédits par mois pour découvrir Clipia : assistant, images et musique.</p>
+      <a class="btn btn-buy" href="https://buy.stripe.com/3cI6oH80h8grabm1Ls4F20m">S'abonner — 9,90 €/mois</a>
+      <a class="btn btn-alt" href="https://buy.stripe.com/8x2bJ12FX40b5V6bm24F20v">Ou 99 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card hot">
+      <div class="tag">RECOMMANDÉE</div>
+      <h3>Créateur</h3>
+      <div class="price">19,90 €<small> /mois</small></div>
+      <p>500 crédits par mois pour créer au quotidien : assistant, images, musique et vidéo.</p>
+      <a class="btn btn-buy" href="https://buy.stripe.com/4gM5kD1BTaoz83e0Ho4F20n">S'abonner — 19,90 €/mois</a>
+      <a class="btn btn-alt" href="https://buy.stripe.com/3cI28r3K1aozdny0Ho4F20w">Ou 199 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <div class="price">29,90 €<small> /mois</small></div>
+      <p>850 crédits par mois pour les créateurs exigeants : plus de vidéo, générations prioritaires.</p>
+      <a class="btn btn-buy" href="https://buy.stripe.com/5kQ28r3K168j2IU4XE4F20o">S'abonner — 29,90 €/mois</a>
+      <a class="btn btn-alt" href="https://buy.stripe.com/aFa9AT0xP2W7gzK89Q4F20x">Ou 299 €/an (2 mois offerts)</a>
+    </div>
+    <div class="card">
+      <h3>Studio</h3>
+      <div class="price">49,90 €<small> /mois</small></div>
+      <p>1 500 crédits par mois, le maximum de vidéo et la priorité absolue. Pour les studios et les pros.</p>
+      <a class="btn btn-buy" href="https://buy.stripe.com/5kQ28r4O540berCdua4F20p">S'abonner — 49,90 €/mois</a>
+      <a class="btn btn-alt" href="https://buy.stripe.com/aFacN5eoF9kv97ibm24F20y">Ou 499 €/an (2 mois offerts)</a>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px">La formule <span>Universelle</span></h2>
+  <p class="sub">Tout Clipia, toutes les applications et tous les sites, en une seule formule.</p>
+  <div class="grid">
+    <div class="card hot">
+      <div class="tag">TOUT INCLUS — OFFRE DE LANCEMENT</div>
+      <h3>Clipia Universelle</h3>
+      <div class="price">400 €<small> /an</small></div>
+      <p>L'accès complet à Clipia pendant un an : 10 applications et 10 sites inclus, 1 500 crédits par mois et priorité maximale.</p>
+      <a class="btn btn-buy" href="https://buy.stripe.com/6oUbJ1405gMXbfq3TA4F20C">S'abonner — 400 €/an</a>
+      <a class="btn btn-alt" href="https://buy.stripe.com/14A3cv6Wd9kvabm9dU4F20D">Ou 100 € par trimestre</a>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px">Combien coûte <span>une création</span> ?</h2>
+  <p class="sub">Le tarif en crédits de chaque création, pour savoir exactement ce que tes crédits te permettent.</p>
+  <div class="grid">
+    <div class="card"><h3>Image</h3><div class="price">10<small> crédits</small></div><p>Une image générée par Clipia, prête à télécharger.</p></div>
+    <div class="card"><h3>Chanson complète</h3><div class="price">100<small> crédits</small></div><p>Paroles et musique, une chanson entière créée par Clipia.</p></div>
+    <div class="card"><h3>Vidéo 30 secondes</h3><div class="price">100<small> crédits</small></div><p>Une vidéo courte générée par Clipia, prête à publier.</p></div>
+    <div class="card"><h3>Vidéo 30 s — Qualité Cinéma</h3><div class="price">200<small> crédits</small></div><p>La même vidéo, en qualité cinématographique.</p></div>
+  </div>
+
+  <h2 style="margin-top:40px">Packs de <span>crédits</span></h2>
+  <p class="sub">Un projet qui déborde ? Recharge tes crédits, valables 12 mois. Réservé aux abonnés.</p>
+  <div class="grid">
+    <div class="card"><h3>Pack 150 crédits</h3><div class="price">5 €</div><p>150 crédits supplémentaires, valables 12 mois.</p><a class="btn btn-buy" href="https://buy.stripe.com/14AcN5gwN9kvgzKfCi4F20q">Acheter — 5 €</a></div>
+    <div class="card"><h3>Pack 400 crédits</h3><div class="price">12 €</div><p>400 crédits supplémentaires, valables 12 mois.</p><a class="btn btn-buy" href="https://buy.stripe.com/4gMfZh80h9kvabmdua4F20r">Acheter — 12 €</a></div>
+    <div class="card"><h3>Pack 1 100 crédits</h3><div class="price">29 €</div><p>1 100 crédits supplémentaires, valables 12 mois.</p><a class="btn btn-buy" href="https://buy.stripe.com/eVq6oH0xP1S31EQ1Ls4F20s">Acheter — 29 €</a></div>
+  </div>
+  <p class="note">Un projet presque fini et plus de crédits ? La recharge « Finir mon projet » démarre à 3 € — demande-la nous sur WhatsApp.</p>
+
+  <h2 style="margin-top:40px">À <span>l'unité</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Vidéo 30 secondes</h3><div class="price">4,90 €</div><p>Une vidéo courte générée par Clipia, prête à publier.</p><a class="btn btn-buy" href="https://buy.stripe.com/5kQ6oH2FXeEPcjubm24F20Z">Commander — 4,90 €</a></div>
+    <div class="card"><h3>Vidéo 30 s — Qualité Cinéma</h3><div class="price">9,90 €</div><p>La même vidéo, en qualité cinématographique.</p><a class="btn btn-buy" href="https://buy.stripe.com/4gMdR9gwNbsD1EQ3TA4F20A">Commander — 9,90 €</a></div>
+    <div class="card"><h3>Chanson complète</h3><div class="price">4,90 €</div><p>Une chanson complète créée par Clipia, paroles et musique.</p><a class="btn btn-buy" href="https://buy.stripe.com/9B6dR98h8grcju61I4F20B">Commander — 4,90 €</a></div>
+  </div>
+
+  <h2 style="margin-top:40px">Clips <span>musicaux</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Clip standard</h3><div class="price">49,90 €</div><p>Un clip musical complet (jusqu'à 4 minutes) monté par Clipia sur ton MP3 : visuel professionnel, personnage, mastering. Livraison par lien de téléchargement.</p><a class="btn btn-buy" href="https://buy.stripe.com/cNi00j5S9bsDcju89Q4F20t">Commander — 49,90 €</a></div>
+    <div class="card"><h3>Clip haut de gamme</h3><div class="price">1 000 €</div><p>Le clip haut de gamme Clipia : qualité cinématographique intégrale, direction artistique dédiée et retouches incluses. Livraison par lien de téléchargement.</p><a class="btn btn-buy" href="https://buy.stripe.com/8x2dR9fsJ1S3erC9dU4F20u">Commander — 1 000 €</a></div>
   </div>
 </section>
+
+<section id="parrainage">
+  <div class="banner">
+    <h2>Invite tes amis, <span style="color:var(--cyan)">gagne des crédits</span></h2>
+    <p class="sub">Le parrainage Clipia récompense tout le monde : ton filleul démarre avec des crédits offerts, et toi aussi tu es récompensé quand il s'abonne.</p>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div class="n">1</div><h3>100 crédits pour ton filleul</h3><p>Dès son inscription avec ton code de parrainage, ton ami reçoit 100 crédits offerts pour découvrir Clipia.</p></div>
+    <div class="card"><div class="n">2</div><h3>100 crédits pour toi</h3><p>Quand ton filleul passe en formule payante, 100 crédits sont ajoutés à ton compte.</p></div>
+    <div class="card"><div class="n">3</div><h3>Un mois offert</h3><p>Tous les 5 filleuls payants, ton mois d'abonnement suivant t'est offert.</p></div>
+  </div>
+  <p class="sub" style="margin-top:20px">Dès ton inscription, écris-nous sur WhatsApp : on t'envoie ton code et ton lien de parrainage personnels.</p>
+  <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20mon%20code%20de%20parrainage.">Recevoir mon code de parrainage</a>
+</section>
+
+<section id="contact">
+  <div class="banner-wa">
+    <h2>Une question ? <span style="color:var(--wa)">Parle-nous sur WhatsApp</span></h2>
+    <p class="sub">Infos sur les formules, activation de ton accès, code de parrainage, recharge « Finir mon projet », commande sur mesure : écris-nous, on te répond vite.</p>
+    <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20J%27ai%20une%20question.">Écrire sur WhatsApp — 07 51 88 06 50</a>
+    <a class="btn btn-ghost" href="mailto:contact@clipiax10-ultra.com">Ou par e-mail : contact@clipiax10-ultra.com</a>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!">WhatsApp — écris-nous</a>
 
 <footer>
   <div class="in">
     <div>© Clipia Studio — 07 51 88 06 50</div>
     <div>TVA non applicable, art. 293 B du CGI</div>
-    <div><a href="tarifs.html">Tarifs</a> · <a href="parrainage.html">Parrainage</a> · <a href="https://wa.me/33751880650">Nous contacter</a></div>
+    <div><a href="#tarifs">Tarifs</a> · <a href="#parrainage">Parrainage</a> · <a href="mailto:contact@clipiax10-ultra.com">Nous contacter</a></div>
   </div>
 </footer>
 </body>
