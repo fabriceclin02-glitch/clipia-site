@@ -7,7 +7,8 @@ a{color:var(--cyan)}
 img{max-width:100%}
 header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{max-width:1440px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 24px;flex-wrap:wrap}
-.nav .logo img{height:44px;display:block}
+.nav .logo{display:flex;align-items:center;background:transparent;border:0;box-shadow:none;padding:0;text-decoration:none}
+.nav .logo svg{height:54px;width:auto;display:block;overflow:visible}
 .nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .nav nav a{color:var(--txt);text-decoration:none;padding:9px 13px;border-radius:10px;font-weight:600;font-size:.95rem}
 .nav nav a:hover{background:var(--panel)}
@@ -76,3 +77,29 @@ table.cmp th{background:var(--panel2)}
 footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--mut);margin-top:30px}
 footer a{color:var(--mut)}
 @media(max-width:760px){.nav{padding:10px 14px}main{padding:0 14px 30px}h1{font-size:1.6rem}.filters input{min-width:100%}}
+
+/* === Logo animé Clipia : sphère pulsante, anneaux en rotation, arborescences ===
+   SVG injecté par app.js dans .nav .logo. Fond 100 % transparent :
+   aucun fond, aucune bordure, aucune ombre sur le conteneur ni sur le SVG. */
+.lg-core{transform-box:fill-box;transform-origin:center;animation:lgPulse 3.2s ease-in-out infinite}
+.lg-halo{transform-box:fill-box;transform-origin:center;animation:lgPulse 3.2s ease-in-out infinite}
+@keyframes lgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.lg-ring{transform-box:fill-box;transform-origin:center;will-change:transform}
+.lg-ring.r1{animation:lgSpin 9s linear infinite}
+.lg-ring.r2{animation:lgSpinRev 13s linear infinite}
+.lg-ring.r3{animation:lgSpin 17s linear infinite}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+@keyframes lgSpinRev{to{transform:rotate(-360deg)}}
+.lg-branches{animation:lgBreathe 4.5s ease-in-out infinite}
+@keyframes lgBreathe{0%,100%{opacity:.82}50%{opacity:1}}
+.lg-branch{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 6;animation:lgFlow 1.4s linear infinite}
+.lg-branch.b2{animation-duration:1.9s}.lg-branch.b3{animation-duration:2.3s}
+.lg-branch.b4{animation-duration:1.6s}.lg-branch.b5{animation-duration:2s}.lg-branch.b6{animation-duration:1.7s}
+@keyframes lgFlow{to{stroke-dashoffset:-20}}
+.lg-node{transform-box:fill-box;transform-origin:center;animation:lgNode 2.4s ease-in-out infinite}
+.lg-node.d1{animation-delay:.5s}.lg-node.d2{animation-delay:1s}.lg-node.d3{animation-delay:1.5s}.lg-node.d4{animation-delay:.9s}
+@keyframes lgNode{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.55);opacity:1}}
+@media(max-width:760px){.nav .logo svg{height:44px}}
+@media (prefers-reduced-motion: reduce){
+.lg-core,.lg-halo,.lg-ring,.lg-branches,.lg-branch,.lg-node{animation:none!important}
+}
